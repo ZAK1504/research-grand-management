@@ -1,0 +1,9 @@
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path('', views.ProposalListCreateView.as_view(), name='proposal-list-create'),
+    path('<int:pk>/', views.ProposalDetailView.as_view(), name='proposal-detail'),
+    path('<int:pk>/approve/', views.ProposalApproveView.as_view(), name='proposal-approve'),
+    path('<int:pk>/reject/', views.ProposalRejectView.as_view(), name='proposal-reject'),
+]
